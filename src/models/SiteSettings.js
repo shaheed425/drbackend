@@ -39,15 +39,15 @@ const siteSettingsSchema = new mongoose.Schema({
   },
   clinicAddress: {
     type: String,
-    default: 'Department of Orthopaedics & Arthroscopy, MOSC Medical College Hospital, Kolenchery, Kochi, Kerala 682311',
+    default: 'Father Muller Medical College, Mangalore & Concetta Hospital, Kinnigoli',
   },
   clinicLocationMapUrl: {
     type: String,
-    default: 'https://maps.google.com/?q=MOSC+Medical+College+Hospital+Kolenchery+Kochi',
+    default: 'https://maps.google.com/maps/place//data=!4m2!3m1!1s0x3ba35a332a58ed3b:0x789fd619d556f872?entry=s&sa=X&ved=2ahUKEwjp_dr9lrmYAxVa1TgGHSyzL9oQ4kB6BAgfEAA&hl=en',
   },
   clinicEmbedMapUrl: {
     type: String,
-    default: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.351048638318!2d76.4716768!3d9.9878225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07dfb918db6cb1%3A0x633e8395568fa0db!2sM.O.S.C%20Medical%20College%20Hospital!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
+    default: 'https://maps.google.com/maps?q=Father%20Muller%20Medical%20College%20Hospital%2C%20Mangalore&t=&z=15&ie=UTF8&iwloc=&output=embed',
   },
   clinicHours: {
     type: String,
@@ -63,7 +63,7 @@ const siteSettingsSchema = new mongoose.Schema({
   },
   seoDescription: {
     type: String,
-    default: 'Dr. George Joseph — Assistant Professor, MOSC Medical College. Specialist in Arthroscopy, Sports Medicine, Joint Reconstruction and Orthopaedic Trauma.',
+    default: 'Dr. George Joseph — Consultant Orthopaedic Surgeon & Specialist in Sports Injuries, Joint Replacement at Father Muller Medical College, Mangalore & Concetta Hospital, Kinnigoli.',
   },
   seoKeywords: {
     type: [String],

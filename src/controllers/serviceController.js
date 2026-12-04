@@ -3,6 +3,24 @@ import { createSlug } from '../utils/slugify.js';
 import { logAdminAction } from '../middleware/audit.js';
 import { deleteMedia } from '../config/cloudinary.js';
 
+const sanitizeConditions = (items) => {
+  if (!Array.isArray(items)) return [];
+  return items
+    .map((item) => {
+      if (typeof item === 'string') {
+        return item.trim();
+      }
+      if (item && typeof item === 'object') {
+        const name = String(item.name || item.title || '').trim();
+        const description = String(item.description || item.writeUp || '').trim();
+        if (!name) return '';
+        return description ? { name, description } : name;
+      }
+      return '';
+    })
+    .filter(Boolean);
+};
+
 // GET /api/admin/services
 export const getAllServices = async (req, res, next) => {
   try {
@@ -51,7 +69,7 @@ export const createService = async (req, res, next) => {
       category: category || 'Orthopaedics',
       shortDescription,
       overview,
-      conditionsTreated: Array.isArray(conditionsTreated) ? conditionsTreated : [],
+      conditionsTreated: sanitizeConditions(conditionsTreated),
       treatmentApproaches: Array.isArray(treatmentApproaches) ? treatmentApproaches : [],
       patientGuide: patientGuide || '',
       faqs: Array.isArray(faqs) ? faqs : [],
@@ -87,6 +105,15 @@ export const updateService = async (req, res, next) => {
         newSlug = `${newSlug}-${Date.now().toString().slice(-4)}`;
       }
       updateData.slug = newSlug;
+
+      // Preserve the existing static service image when slug changes and no custom imageUrl was set
+      if (!current.imageUrl && !updateData.imageUrl) {
+        updateData.imageUrl = `/services/${current.slug}.webp`;
+      }
+    }
+
+    if (updateData.conditionsTreated !== undefined) {
+      updateData.conditionsTreated = sanitizeConditions(updateData.conditionsTreated);
     }
 
     // Clean up old image if updated

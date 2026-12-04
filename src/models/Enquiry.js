@@ -20,7 +20,7 @@ const enquirySchema = new mongoose.Schema({
   preferredLocation: {
     type: String,
     required: [true, 'Preferred location is required'],
-    default: 'MOSC Medical College Hospital, Kolenchery',
+    default: 'Father Muller Medical College, Mangalore',
   },
   preferredDate: {
     type: String,

@@ -8,7 +8,7 @@ const doctorProfileSchema = new mongoose.Schema({
   },
   title: {
     type: String,
-    default: 'Orthopaedic & Arthroscopy Surgeon',
+    default: 'Consultant Orthopaedic Surgeon & Specialist in Sports Injuries, Joint Replacement',
   },
   qualifications: {
     type: [String],
@@ -25,7 +25,7 @@ const doctorProfileSchema = new mongoose.Schema({
   },
   currentRole: {
     type: String,
-    default: 'Assistant Professor, MOSC Medical College, Kochi',
+    default: 'Consultant Orthopaedic Surgeon & Specialist in Sports Injuries, Joint Replacement',
   },
   shortBio: {
     type: String,
@@ -57,7 +57,7 @@ const doctorProfileSchema = new mongoose.Schema({
   },
   consultationLocation: {
     type: String,
-    default: 'MOSC Medical College Hospital, Kolenchery, Kochi, Kerala',
+    default: 'Father Muller Medical College, Mangalore & Concetta Hospital, Kinnigoli',
   },
   socialLinks: {
     linkedin: { type: String, default: '' },

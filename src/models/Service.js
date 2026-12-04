@@ -26,7 +26,7 @@ const serviceSchema = new mongoose.Schema({
     required: true,
   },
   conditionsTreated: {
-    type: [String],
+    type: [mongoose.Schema.Types.Mixed],
     default: [],
   },
   treatmentApproaches: {

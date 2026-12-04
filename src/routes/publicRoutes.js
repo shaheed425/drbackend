@@ -12,6 +12,7 @@ import {
   getPublications,
   getExperienceAndEducation,
   submitEnquiry,
+  searchSite,
 } from '../controllers/publicController.js';
 import { enquiryRateLimiter } from '../middleware/rateLimiter.js';
 
@@ -20,6 +21,7 @@ const router = express.Router();
 router.get('/profile', getProfile);
 router.get('/settings', getSettings);
 router.get('/home', getHome);
+router.get('/search', searchSite);
 router.get('/services', getServices);
 router.get('/services/:slug', getServiceBySlug);
 router.get('/blogs', getBlogs);

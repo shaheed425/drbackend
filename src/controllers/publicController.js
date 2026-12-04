@@ -250,7 +250,7 @@ export const submitEnquiry = async (req, res, next) => {
       fullName: fullName.trim(),
       phone: phone.trim(),
       email: email ? email.trim().toLowerCase() : '',
-      preferredLocation: preferredLocation || 'MOSC Medical College Hospital, Kolenchery',
+      preferredLocation: preferredLocation || 'Father Muller Medical College, Mangalore',
       preferredDate,
       preferredTime: preferredTime || 'Morning (09:00 AM - 01:00 PM)',
       message: message ? message.trim() : '',
@@ -316,5 +316,124 @@ export const getRobots = (req, res) => {
   const baseUrl = process.env.CLIENT_URL || 'https://strideortho.com';
   res.type('text/plain');
   res.send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
+};
+
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// GET /api/public/search?q=...
+export const searchSite = async (req, res, next) => {
+  try {
+    const rawQuery = (req.query.q || '').toString().trim();
+    if (rawQuery.length < 2) {
+      return res.status(200).json({
+        success: true,
+        query: rawQuery,
+        total: 0,
+        results: {
+          services: [],
+          blogs: [],
+          publications: [],
+          achievements: [],
+          gallery: [],
+        },
+      });
+    }
+
+    const safePattern = escapeRegex(rawQuery.slice(0, 80));
+    const regex = new RegExp(safePattern, 'i');
+
+    const [services, blogs, publications, achievements, gallery] = await Promise.all([
+      Service.find({
+        isActive: true,
+        $or: [
+          { title: regex },
+          { category: regex },
+          { shortDescription: regex },
+          { overview: regex },
+          { conditionsTreated: regex },
+          { 'conditionsTreated.name': regex },
+          { 'conditionsTreated.description': regex },
+          { treatmentApproaches: regex },
+        ],
+      })
+        .sort({ order: 1 })
+        .limit(6)
+        .select('title slug category shortDescription')
+        .lean(),
+      BlogPost.find({
+        isPublished: true,
+        $or: [
+          { title: regex },
+          { category: regex },
+          { summary: regex },
+          { tags: regex },
+        ],
+      })
+        .sort({ publishedAt: -1 })
+        .limit(6)
+        .select('title slug category summary readTime')
+        .lean(),
+      Publication.find({
+        $or: [
+          { title: regex },
+          { journalOrConference: regex },
+          { authors: regex },
+          { category: regex },
+          { abstract: regex },
+        ],
+      })
+        .sort({ order: 1 })
+        .limit(5)
+        .select('title journalOrConference year category')
+        .lean(),
+      Achievement.find({
+        $or: [
+          { title: regex },
+          { organizationOrConference: regex },
+          { awardType: regex },
+          { description: regex },
+        ],
+      })
+        .sort({ order: 1 })
+        .limit(5)
+        .select('title organizationOrConference year awardType')
+        .lean(),
+      GalleryItem.find({
+        isVisible: true,
+        $or: [
+          { title: regex },
+          { category: regex },
+          { caption: regex },
+          { altText: regex },
+        ],
+      })
+        .sort({ order: 1 })
+        .limit(5)
+        .select('title category year imageUrl')
+        .lean(),
+    ]);
+
+    const total =
+      services.length +
+      blogs.length +
+      publications.length +
+      achievements.length +
+      gallery.length;
+
+    res.status(200).json({
+      success: true,
+      query: rawQuery,
+      total,
+      results: {
+        services,
+        blogs,
+        publications,
+        achievements,
+        gallery,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
