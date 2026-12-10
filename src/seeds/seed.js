@@ -184,6 +184,7 @@ const seedDatabase = async () => {
           category: 'Sports Medicine',
           shortDescription: 'Comprehensive assessment and functional management of acute and overuse athletic injuries.',
           overview: 'Athletic injury management demands a nuanced approach that synthesizes rapid diagnostic evaluation with progressive kinetic chain rehabilitation. We treat competitive and recreational athletes suffering from ligament tears, muscular strains, and joint instability.',
+          conditionsWriteUp: 'From sudden pivot-and-twist injuries on the field to repetitive overuse strain, we evaluate the full biomechanical chain to pinpoint the root cause. Each condition below is managed with targeted diagnostics, structured rehabilitation, and minimally invasive repair when required to support a safe return to sport.',
           conditionsTreated: [
             'Ligament sprains (ACL, PCL, MCL, LCL)',
             'Meniscal tears and cartilage contusions',
@@ -219,6 +220,7 @@ const seedDatabase = async () => {
           category: 'Arthroscopy',
           shortDescription: 'Minimally invasive keyhole procedures for ligament reconstruction and meniscus preservation.',
           overview: 'Knee arthroscopy utilizes high-definition optics and micro-instrumentation to treat internal knee pathology with minimal soft-tissue disruption. Our clinical emphasis is on joint preservation, anatomic ligament reconstructions, and meniscus repair over meniscectomy.',
+          conditionsWriteUp: 'Internal knee injuries often cause locking, giving way, or persistent swelling during daily activities and sport. Using keyhole arthroscopic techniques, we address ligament instability, meniscus tears, and cartilage damage while preserving as much native joint tissue as possible.',
           conditionsTreated: [
             'Anterior Cruciate Ligament (ACL) ruptures',
             'Posterior Cruciate Ligament (PCL) injuries',
@@ -253,6 +255,7 @@ const seedDatabase = async () => {
           category: 'Arthroscopy',
           shortDescription: 'Advanced minimally invasive repair of rotator cuff tears, labral lesions, and shoulder instability.',
           overview: 'The shoulder joint possesses the highest range of motion of any human joint, rendering it susceptible to instability and tendinous degeneration. Arthroscopic shoulder surgery delivers microscopic precision to restore capsule-labral integrity and repair tendon ruptures.',
+          conditionsWriteUp: 'Shoulder pain and instability can limit overhead movement, disturb sleep, and affect work or athletic performance. We treat both acute traumatic dislocations and degenerative tendon conditions using precise arthroscopic repair and guided post-operative rehabilitation.',
           conditionsTreated: [
             'Full-thickness and partial rotator cuff tears',
             'Recurrent shoulder dislocations (Bankart lesions)',
@@ -283,6 +286,7 @@ const seedDatabase = async () => {
           category: 'Trauma',
           shortDescription: 'Modern biological fixation of complex fractures, peri-articular injuries, and polytrauma.',
           overview: 'Orthopaedic trauma demands precise anatomical realignment alongside gentle soft-tissue handling. Applying AO principles, our focus is stable internal fixation that allows early pain-free joint mobilization and predictable bone union.',
+          conditionsWriteUp: 'Complex fractures around joints and long bones require accurate alignment to restore limb function and prevent long-term stiffness. We manage acute fractures, open injuries, and delayed or non-healing fractures using modern biological fixation techniques.',
           conditionsTreated: [
             'Upper and lower limb bone fractures',
             'Peri-articular and intra-articular fractures (tibial plateau, pilon, distal radius)',
@@ -312,6 +316,7 @@ const seedDatabase = async () => {
           category: 'Arthroplasty',
           shortDescription: 'Evidence-based partial and total knee, hip, and shoulder arthroplasty for end-stage arthritis.',
           overview: 'When non-operative measures and joint preservation techniques have been exhausted for advanced degeneration, modern joint replacement restores pain-free functional independence with high longevity implants.',
+          conditionsWriteUp: 'End-stage joint wear can make walking, climbing stairs, and everyday movement painful. For patients with severe arthritis, avascular necrosis, or joint destruction, we offer tailored partial and total joint replacement aimed at restoring comfortable, natural mobility.',
           conditionsTreated: [
             'Severe osteoarthritis of knee and hip',
             'Avascular necrosis (AVN) of femoral head',
@@ -371,6 +376,7 @@ const seedDatabase = async () => {
           category: 'Regenerative Medicine',
           shortDescription: 'Ultrasound-guided biological interventions including Platelet-Rich Plasma (PRP) and Viscosupplementation.',
           overview: 'Orthobiologics leverage the body’s intrinsic healing cascades to alleviate pain, modulate chronic inflammation, and stimulate tissue repair in degenerate tendons and early articular cartilage wear.',
+          conditionsWriteUp: 'For stubborn tendon pain and early joint wear that have not settled with rest or physiotherapy alone, ultrasound-guided orthobiologic injections offer a targeted, non-surgical option to calm inflammation and support natural tissue healing.',
           conditionsTreated: [
             'Chronic tendinopathies (Tennis elbow, patellar tendinitis, Achilles tendon)',
             'Mild to moderate knee osteoarthritis',

@@ -29,6 +29,10 @@ const serviceSchema = new mongoose.Schema({
     type: [mongoose.Schema.Types.Mixed],
     default: [],
   },
+  conditionsWriteUp: {
+    type: String,
+    default: '',
+  },
   treatmentApproaches: {
     type: [String],
     default: [],

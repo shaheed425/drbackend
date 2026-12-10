@@ -13,8 +13,16 @@ const sanitizeConditions = (items) => {
       if (item && typeof item === 'object') {
         const name = String(item.name || item.title || '').trim();
         const description = String(item.description || item.writeUp || '').trim();
+        const imageUrl = String(item.imageUrl || item.image || '').trim();
         if (!name) return '';
-        return description ? { name, description } : name;
+        if (description || imageUrl) {
+          return {
+            name,
+            ...(description ? { description } : {}),
+            ...(imageUrl ? { imageUrl } : {}),
+          };
+        }
+        return name;
       }
       return '';
     })
@@ -40,6 +48,7 @@ export const createService = async (req, res, next) => {
       shortDescription,
       overview,
       conditionsTreated,
+      conditionsWriteUp,
       treatmentApproaches,
       patientGuide,
       faqs,
@@ -70,6 +79,7 @@ export const createService = async (req, res, next) => {
       shortDescription,
       overview,
       conditionsTreated: sanitizeConditions(conditionsTreated),
+      conditionsWriteUp: typeof conditionsWriteUp === 'string' ? conditionsWriteUp.trim() : '',
       treatmentApproaches: Array.isArray(treatmentApproaches) ? treatmentApproaches : [],
       patientGuide: patientGuide || '',
       faqs: Array.isArray(faqs) ? faqs : [],
@@ -114,6 +124,11 @@ export const updateService = async (req, res, next) => {
 
     if (updateData.conditionsTreated !== undefined) {
       updateData.conditionsTreated = sanitizeConditions(updateData.conditionsTreated);
+    }
+
+    if (updateData.conditionsWriteUp !== undefined) {
+      updateData.conditionsWriteUp =
+        typeof updateData.conditionsWriteUp === 'string' ? updateData.conditionsWriteUp.trim() : '';
     }
 
     // Clean up old image if updated
