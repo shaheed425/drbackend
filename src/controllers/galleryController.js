@@ -17,18 +17,18 @@ export const createGalleryItem = async (req, res, next) => {
   try {
     const { title, category, imageUrl, altText, caption, year, order, isVisible } = req.body;
 
-    if (!title || !imageUrl || !altText) {
+    if (!title) {
       return res.status(400).json({
         success: false,
-        message: 'Title, image URL, and descriptive alt text are required.',
+        message: 'Title is required.',
       });
     }
 
     const item = await GalleryItem.create({
       title,
       category: category || 'Conferences',
-      imageUrl,
-      altText,
+      imageUrl: imageUrl || '',
+      altText: altText || title,
       caption: caption || '',
       year: year || '2026',
       order: order !== undefined ? Number(order) : 0,

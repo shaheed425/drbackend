@@ -43,7 +43,7 @@ const siteSettingsSchema = new mongoose.Schema({
   },
   clinicLocationMapUrl: {
     type: String,
-    default: 'https://maps.google.com/maps/place//data=!4m2!3m1!1s0x3ba35a332a58ed3b:0x789fd619d556f872?entry=s&sa=X&ved=2ahUKEwjp_dr9lrmYAxVa1TgGHSyzL9oQ4kB6BAgfEAA&hl=en',
+    default: 'https://maps.app.goo.gl/8MfH8VMUzmCRJ88F6?g_st=iw',
   },
   clinicEmbedMapUrl: {
     type: String,
@@ -85,6 +85,10 @@ const siteSettingsSchema = new mongoose.Schema({
   privacyPolicy: {
     type: String,
     default: 'We value your privacy. Patient and enquiry information submitted through this website is held strictly confidential and used solely for consultation coordination. No identifiable medical records are requested or stored without direct clinical consultation.',
+  },
+  conditionGuides: {
+    type: [mongoose.Schema.Types.Mixed],
+    default: [],
   },
 }, {
   timestamps: true,

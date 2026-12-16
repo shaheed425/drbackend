@@ -13,13 +13,19 @@ const sanitizeConditions = (items) => {
       if (item && typeof item === 'object') {
         const name = String(item.name || item.title || '').trim();
         const description = String(item.description || item.writeUp || '').trim();
-        const imageUrl = String(item.imageUrl || item.image || '').trim();
+        const rawImages = [
+          ...(Array.isArray(item.images) ? item.images : []),
+          item.imageUrl || item.image || '',
+        ]
+          .map((u) => String(u || '').trim())
+          .filter(Boolean);
+        const images = [...new Set(rawImages)];
         if (!name) return '';
-        if (description || imageUrl) {
+        if (description || images.length > 0) {
           return {
             name,
             ...(description ? { description } : {}),
-            ...(imageUrl ? { imageUrl } : {}),
+            ...(images.length > 0 ? { images, imageUrl: images[0] } : {}),
           };
         }
         return name;

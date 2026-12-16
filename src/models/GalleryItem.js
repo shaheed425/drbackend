@@ -13,11 +13,11 @@ const galleryItemSchema = new mongoose.Schema({
   },
   imageUrl: {
     type: String,
-    required: true,
+    default: '',
   },
   altText: {
     type: String,
-    required: true,
+    default: '',
   },
   caption: {
     type: String,
