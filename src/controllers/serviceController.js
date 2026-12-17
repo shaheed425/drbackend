@@ -20,12 +20,29 @@ const sanitizeConditions = (items) => {
           .map((u) => String(u || '').trim())
           .filter(Boolean);
         const images = [...new Set(rawImages)];
+        const rawSubItems = Array.isArray(item.subItems) ? item.subItems : [];
+        const subItems = rawSubItems
+          .map((sub) => {
+            if (!sub || typeof sub !== 'object') return null;
+            const heading = String(sub.heading || sub.question || sub.title || '').trim();
+            const content = String(sub.content || sub.answer || sub.body || '').trim();
+            const imageUrl = String(sub.imageUrl || sub.image || '').trim();
+            if (!heading && !content && !imageUrl) return null;
+            return {
+              ...(heading ? { heading } : {}),
+              ...(content ? { content } : {}),
+              ...(imageUrl ? { imageUrl } : {}),
+            };
+          })
+          .filter(Boolean);
+
         if (!name) return '';
-        if (description || images.length > 0) {
+        if (description || images.length > 0 || subItems.length > 0) {
           return {
             name,
             ...(description ? { description } : {}),
             ...(images.length > 0 ? { images, imageUrl: images[0] } : {}),
+            ...(subItems.length > 0 ? { subItems } : {}),
           };
         }
         return name;
