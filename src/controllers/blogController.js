@@ -25,6 +25,7 @@ export const createBlog = async (req, res, next) => {
       summary,
       content,
       featuredImage,
+      images,
       author,
       reviewedBy,
       readTime,
@@ -61,13 +62,22 @@ export const createBlog = async (req, res, next) => {
       });
     }
 
+    const cleanImages = Array.isArray(images)
+      ? [...new Set(images.map((u) => String(u || '').trim()).filter(Boolean))]
+      : [];
+    const primaryImage = String(featuredImage || '').trim() || cleanImages[0] || '';
+    const finalImages = primaryImage
+      ? [...new Set([primaryImage, ...cleanImages])]
+      : cleanImages;
+
     const blog = await BlogPost.create({
       title,
       slug,
       category,
       summary,
       content: cleanContent,
-      featuredImage: featuredImage || '',
+      featuredImage: primaryImage,
+      images: finalImages,
       author: author || 'Dr. George Joseph',
       reviewedBy: reviewedBy || 'Dr. George Joseph, MS Orthopaedics, Fellowship in Arthroscopy',
       readTime: readTime || '4 min read',
@@ -113,6 +123,20 @@ export const updateBlog = async (req, res, next) => {
     const current = await BlogPost.findById(id);
     if (!current) {
       return res.status(404).json({ success: false, message: 'Article not found.' });
+    }
+
+    if (updateData.images !== undefined) {
+      const cleanImages = Array.isArray(updateData.images)
+        ? [...new Set(updateData.images.map((u) => String(u || '').trim()).filter(Boolean))]
+        : [];
+      const primary =
+        String(updateData.featuredImage ?? current.featuredImage ?? '').trim() ||
+        cleanImages[0] ||
+        '';
+      updateData.images = primary ? [...new Set([primary, ...cleanImages])] : cleanImages;
+      if (!updateData.featuredImage) {
+        updateData.featuredImage = primary;
+      }
     }
 
     if (updateData.title && current.title !== updateData.title) {

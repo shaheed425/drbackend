@@ -20,6 +20,8 @@ const sanitizeConditions = (items) => {
           .map((u) => String(u || '').trim())
           .filter(Boolean);
         const images = [...new Set(rawImages)];
+        const rawYoutube = Array.isArray(item.youtubeUrls) ? item.youtubeUrls : [];
+        const youtubeUrls = [...new Set(rawYoutube.map((u) => String(u || '').trim()).filter(Boolean))];
         const rawSubItems = Array.isArray(item.subItems) ? item.subItems : [];
         const subItems = rawSubItems
           .map((sub) => {
@@ -37,11 +39,12 @@ const sanitizeConditions = (items) => {
           .filter(Boolean);
 
         if (!name) return '';
-        if (description || images.length > 0 || subItems.length > 0) {
+        if (description || images.length > 0 || youtubeUrls.length > 0 || subItems.length > 0) {
           return {
             name,
             ...(description ? { description } : {}),
             ...(images.length > 0 ? { images, imageUrl: images[0] } : {}),
+            ...(youtubeUrls.length > 0 ? { youtubeUrls } : {}),
             ...(subItems.length > 0 ? { subItems } : {}),
           };
         }

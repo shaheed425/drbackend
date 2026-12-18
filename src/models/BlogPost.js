@@ -30,6 +30,10 @@ const blogPostSchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  images: {
+    type: [String],
+    default: [],
+  },
   author: {
     type: String,
     default: 'Dr. George Joseph',

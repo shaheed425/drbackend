@@ -90,6 +90,10 @@ const siteSettingsSchema = new mongoose.Schema({
     type: [mongoose.Schema.Types.Mixed],
     default: [],
   },
+  clinicLocations: {
+    type: [mongoose.Schema.Types.Mixed],
+    default: [],
+  },
 }, {
   timestamps: true,
 });
